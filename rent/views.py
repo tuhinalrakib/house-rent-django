@@ -20,7 +20,7 @@ class RentImageViewSet(ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
     
     def get_queryset(self):
-        return RentImage.objects.filter(house_id=self.kwargs['rent_pk'])
+        return RentImage.objects.filter(house_id=self.kwargs.get('rent_pk'))
     
     def perform_create(self, serializer):
         serializer.save(house_id=self.kwargs["rent_pk"])
@@ -35,7 +35,7 @@ class ReviewViewSet(ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
     
     def get_queryset(self):
-        return Review.objects.filter(house_id = self.kwargs['rent_pk'])
+        return Review.objects.filter(house_id = self.kwargs.get('rent_pk'))
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
@@ -43,5 +43,5 @@ class ReviewViewSet(ModelViewSet):
     def get_serializer_context(self):
         return {
             "request": self.request,
-            'house_id': self.kwargs['rent_pk']
+            'house_id': self.kwargs.get('rent_pk')
             }

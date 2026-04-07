@@ -11,4 +11,12 @@ class UserCreateSerializer(BaseUserCreateSerrializers):
 class UserSerializer(BaseUserSerializers):
     class Meta(BaseUserSerializers.Meta):
         ref_name = "CustomUserSerializer"
-        fields = ["email", 'first_name', "last_name", "address", "phone_number"]
+        fields = [
+            "email",
+            'first_name',
+            "last_name",
+            "address",
+            "phone_number",
+            "image",
+        ]
+        read_only_fields = ["is_staff", "is_active"]
